@@ -1,6 +1,6 @@
 # 🧑‍🏫 Intro
 
-> 2022년 12월 19일 최종 수정
+> 2022년 12월 22일 최종 수정
 
 [프로그래머스 Lv.0](https://school.programmers.co.kr/learn/challenges?order=recent&page=5&languages=swift&levels=0) **100문제**를 풀고 기록한 wiki 입니다.     
 검색 기능을 통해 원하는 문제를 찾으시면,     
@@ -202,7 +202,7 @@ func solution(_ array:[Int]) -> Int {
 }
 ```
 ### 문제 풀이에 필요한 개념
-- 사전형 타입의 `key`, `value(s)`
+- 사전(Dictionary) 타입의 `key`, `value(s)`
 - `max()`
 - 삼항연산자
 ### 다른 사람 풀이
@@ -323,3 +323,422 @@ func solution(_ n:Int) -> Int {
 ### 문제 풀이에 필요한 개념
 - 연산자
 - 할인률
+
+<br>
+
+## [나이 출력](https://school.programmers.co.kr/learn/courses/30/lessons/120820)
+### 나의 문제 풀이
+- [[PGS] 나이 출력 / Level 0 / 1분](https://github.com/minsson/algorithm-study-in-swift/commit/2bb18778d1a817dfb4009ee4806544bcf032710e) 
+### 문제 풀이에 필요한 개념
+- 나이 계산
+
+<br>
+
+## [배열 뒤집기](https://school.programmers.co.kr/learn/courses/30/lessons/120821)
+### 나의 문제 풀이
+- [[PGS] 배열 뒤집기 / Level 0 / 1분](https://github.com/minsson/algorithm-study-in-swift/commit/a5506440f93a2f52887c15e8cd568569bf21d219) 
+
+```swift
+import Foundation
+
+// reverse() 사용 시, 배열을 변경시킴 (reverse()는 mutating임)
+func solution(_ num_list:[Int]) -> [Int] {
+    var result = num_list
+    result.reverse()
+    return result
+}
+```
+
+### 문제 풀이에 필요한 개념
+- `reverse()`
+
+### 다른 사람 풀이
+```swift
+// reversed()를 사용하면 매개변수로 받아오는 배열을 바꾸지 않고 새 배열을 반환함
+func solution(_ numList: [Int]) -> [Int] { numList.reversed() }
+```
+
+<br>
+
+## [문자열 뒤집기](https://school.programmers.co.kr/learn/courses/30/lessons/120822)
+### 나의 문제 풀이
+- [[PGS] 문자열 뒤집기 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/baf74ea28971d5442ab496615be11f3da621ea55) 
+```swift
+import Foundation
+
+func solution(_ my_string:String) -> String {
+    // 문자열을 배열로 만들어 뒤집은 뒤, joined 메서드를 이용해 배열을 합쳐줌
+    let result = my_string.map { String($0) }.reversed().joined(separator: "")
+
+    return result
+}
+```
+
+### 문제 풀이에 필요한 개념
+- `map`
+- `reversed()`
+- `joined(separator:)`
+
+### 다른 사람 풀이
+```swift
+// string에서도 reversed() 사용 가능함
+func solution(_ myString: String) -> String { String(myString.reversed()) }
+```
+
+<br>
+
+## [직삼각형 출력하기](https://school.programmers.co.kr/learn/courses/30/lessons/120823)
+### 나의 문제 풀이
+- [[PGS] 직각삼각형 출력하기 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/7131b2e82cf6d6691fc87e5f678b8dae6931226e) 
+### 문제 풀이에 필요한 개념
+- `components(separatedBy:)`
+
+<br>
+
+## [짝수 홀수 개수](https://school.programmers.co.kr/learn/courses/30/lessons/120824)
+### 나의 문제 풀이
+- [[PGS] 짝수 홀수 개수 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/bee888ad333129f08464b3a4c8a550c350ce7274) 
+### 문제 풀이에 필요한 개념
+- `components(separatedBy:)`
+
+<br>
+
+## [문자 반복 출력하기](https://school.programmers.co.kr/learn/courses/30/lessons/120825)
+### 나의 문제 풀이
+- [[PGS] 문자 반복 출력하기 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/d6dc3f1649bfdac84d8e9e896255c94ec52ab017) 
+### 문제 풀이에 필요한 개념
+- `String(repeating: , count:)`
+
+<br>
+
+## [특정 문자 제거하기](https://school.programmers.co.kr/learn/courses/30/lessons/120826)
+### 나의 문제 풀이
+- [[PGS] 특정 문자 제거하기 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/493081b86722d6792b3fcb475dd4c814f6e76043) 
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ my_string:String, _ letter:String) -> String {
+    // 문자열을 배열로 바꾼 후 filter를 이용해 letter가 아닌 것만 추출함 
+    var result = Array(my_string).filter{ String($0) != letter }
+    
+    // result는 ['String.Element' (aka 'Character')] 타입이라 joined()를 사용하기 위해 string 배열로 바꿔 줌
+    return result.map {String($0)}.joined()
+}
+```
+### 문제 풀이에 필요한 개념
+- `filter`
+- `map`
+- `joined()`
+### 다른 사람 풀이
+```swift
+// string에서도 filter 사용 가능함
+import Foundation
+
+func solution(_ my_string:String, _ letter:String) -> String {
+    return my_string.filter{String($0) != letter}
+}
+```
+
+```swift
+// 정규식 사용
+import Foundation
+
+func solution(_ myString: String, _ letter: String) -> String {
+    return try! NSRegularExpression(pattern: letter).stringByReplacingMatches(in: myString, range: NSMakeRange(0, myString.count), withTemplate: "")
+}
+```
+
+```swift
+// replacingOccurrences 메서드 사용
+import Foundation
+
+func solution(_ my_string:String, _ letter:String) -> String {
+    return my_string.replacingOccurrences(of: letter, with: "")
+}
+```
+
+<br>
+
+## [각도기](https://school.programmers.co.kr/learn/courses/30/lessons/120829)
+### 나의 문제 풀이
+- [[PGS] 각도기 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/f5a289780cf62c02fe923caf8a68461879845df1)
+### 문제 풀이에 필요한 개념
+- `if-else` 
+
+<br>
+
+## [양꼬치](https://school.programmers.co.kr/learn/courses/30/lessons/120830)
+### 나의 문제 풀이
+- [[PGS] 양꼬치 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/8bad1c3ac987ef70acfeed997c58e1d6885ce57b) 
+### 문제 풀이에 필요한 개념
+- 사칙 연산
+
+<br>
+
+## [짝수의 합](https://school.programmers.co.kr/learn/courses/30/lessons/120831)
+### 나의 문제 풀이
+- [[PGS] 짝수의 합 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/afab8a95fa64581bb0aed4135e9a4df5fb7c9c82)
+```swift
+import Foundation
+
+func solution(_ n:Int) -> Int {
+    var sum = 0
+    // 0부터 n까지 반복문을 돌려서 2로 나눈 나머지가 0이 아닌 것만 sum에 더해줌
+    (0...n).forEach { num in
+      if num % 2 == 0 {
+         sum += num
+      }
+    }
+    return sum
+}
+```
+### 문제 풀이에 필요한 개념
+- `forEach`
+- 사칙 연산
+### 다른 사람 풀이
+```swift
+// 고차함수 사용
+func solution(_ n: Int) -> Int { (0...n).filter { $0 % 2 == 0 }.reduce(0, +) }
+```
+
+```swift
+// where절 사용
+import Foundation
+
+func solution(_ n:Int) -> Int {
+    var result = 0
+    for i in 1...n where i % 2 == 0 {
+        result += i
+    }
+    return result
+}
+```
+
+<br>
+
+## [배열 자르기](https://school.programmers.co.kr/learn/courses/30/lessons/120833)
+### 나의 문제 풀이
+- [[PGS] 배열 자르기 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/4851dc64d6463a43c50c2711179b8fe642e22618) 
+```swift
+import Foundation
+
+func solution(_ numbers:[Int], _ num1:Int, _ num2:Int) -> [Int] {
+    var result = [Int]()
+    // 범위만큼 for문 돌려서 result에 해당 요소 추가
+    for index in (num1...num2) {
+       result.append(numbers[index])
+    }
+    return result
+}
+```
+### 문제 풀이에 필요한 개념
+- 배열의 `append()`
+### 다른 사람 풀이
+```swift
+// map 이용
+import Foundation
+
+func solution(_ numbers:[Int], _ num1:Int, _ num2:Int) -> [Int] {
+    return (num1...num2).map{numbers[$0]}
+}
+```
+
+```swift
+// Array SubSequence 이용
+import Foundation
+
+func solution(_ numbers:[Int], _ num1:Int, _ num2:Int) -> [Int] {
+    return Array(numbers[num1...num2])
+}
+```
+
+<br>
+
+## [외계행성의 나이](https://school.programmers.co.kr/learn/courses/30/lessons/120834)
+### 나의 문제 풀이
+- [[PGS] 외계행성의 나이 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/05f75e540292eb6b7adbc56f17618d22d11ff24b)
+```swift
+import Foundation
+
+func solution(_ age:Int) -> String {
+    let alienAge = [
+        "0": "a", 
+        "1": "b", 
+        "2": "c", 
+        "3": "d", 
+        "4": "e", 
+        "5": "f", 
+        "6": "g", 
+        "7": "h", 
+        "8": "i", 
+        "9": "j"
+    ]
+    var result = ""
+    
+    // age 문자열에 요소를 하나씩 가져와 alienAge의 key 값으로 넣어줌
+    for i in String(age) {
+        result += alienAge[String(i)]! 
+    }
+    
+    return result
+}
+```
+### 문제 풀이에 필요한 개념
+- 사전(Dictionary) 타입
+### 다른 사람 풀이
+```swift
+// asciiValue를 이용해 a의 아스키 번호 찾는 형태
+import Foundation
+
+func solution(_ age:Int) -> String {
+    var result = ""
+    let startAscii = Character("a").asciiValue!
+    String(age).forEach { 
+        result.append(String(UnicodeScalar(startAscii + UInt8(String($0))!)))
+    }
+    return result
+}
+```
+
+```swift
+// UnicodeScalar 이용
+import Foundation
+
+func solution(_ age:Int) -> String {
+    return String(age).reduce("") { $0 + String(UnicodeScalar(97 + Int(String($1))!)!)
+    }
+}
+```
+
+<br>
+
+## [순서쌍의 개수](https://school.programmers.co.kr/learn/courses/30/lessons/120836)
+### 나의 문제 풀이
+- [[PGS] 순서쌍의 개수 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/f1b2de4bbe3e12a69dde70fddd7ce9e1d9e971e0)
+### 문제 풀이에 필요한 개념
+- `map`
+- 사칙연산
+
+<br>
+
+## [개미군단](https://school.programmers.co.kr/learn/courses/30/lessons/120837)
+### 나의 문제 풀이
+- [[PGS] 개미군단 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/7c7c11b0634878d80e6696e266abda4053e55046) 
+### 문제 풀이에 필요한 개념
+- 사칙연산
+
+<br>
+
+## [모스부호 1](https://school.programmers.co.kr/learn/courses/30/lessons/120838)
+### 나의 문제 풀이
+- [[PGS] 모스부호 1 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/bb542bfcb8b588f75577ebe36ff8c1b75c27ec41) 
+### 문제 풀이에 필요한 개념
+- `split(separator:)`
+- `map` 
+- `joined(separator:)`
+
+<br>
+
+## [가위 바위 보](https://school.programmers.co.kr/learn/courses/30/lessons/120829)
+### 나의 문제 풀이
+- [[PGS] 가위 바위 보 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/ef13ed052bd3f76e00889270bb8970581550c4de) 
+### 문제 풀이에 필요한 개념
+- `map`
+- `swift-case`
+
+<br>
+
+## [구슬을 나누는 경우의 수](https://school.programmers.co.kr/learn/courses/30/lessons/120829)
+### 나의 문제 풀이
+- [[PGS] 구슬을 나누는 경우의 수 / Level 0 / 15분](https://github.com/minsson/algorithm-study-in-swift/commit/ce451f54cf1a8910aa6c07dc76fed51775f80ff2)
+```swift
+import Foundation
+
+// n! 을 구해주는 메서드
+func factorial(_ number: Int) -> Double {
+    var result = 1.0
+    for i in 1...number {
+        result *= Double(i)
+    }
+    
+    return result
+}
+
+func solution(_ balls:Int, _ share:Int) -> Int {
+    // balls과 share의 개수가 같다면 경우의 수는 1가지 
+    if balls == share {
+        return 1
+    }
+
+    // 조합 공식 사용해서 경우의 수 구함
+    return Int(round(factorial(balls) / (factorial(balls-share) * factorial(share))))
+}
+```
+### 문제 풀이에 필요한 개념
+- `round()`
+- 조합
+### 다른 사람 풀이
+```swift
+// 재귀함수 이용
+import Foundation
+
+func dfs(_ n : Int, _ r: Int) -> Int {
+  if n == r { return 1 }
+
+  if r == 1 { return n }
+
+  return dfs(n-1, r-1) + dfs(n-1, r)
+}
+
+func solution(_ balls:Int, _ share:Int) -> Int {
+    return dfs(balls, share)
+}
+```
+
+<br>
+
+## [점의 위치 구하기](https://school.programmers.co.kr/learn/courses/30/lessons/120841)
+### 나의 문제 풀이
+- [[PGS] 점의 위치 구하기 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/e277a1dbdc42f088d3edf4e02ef16f99ee110f91) 
+```swift
+import Foundation
+
+func solution(_ dot:[Int]) -> Int {
+    if dot[0] > 0 && dot[1] > 0 { // 1사분면에 있는지 구함
+        return 1
+    } else if dot[0] < 0 && dot[1] > 0 { // 2사분면에 있는지 구함
+        return 2
+    } else if dot[0] < 0 && dot[1] < 0 { // 3사분면에 있는지 구함
+        return 3
+    }
+    return 4
+}
+```
+### 문제 풀이에 필요한 개념
+- `if-else`
+- 논리, 비교 연산자
+### 다른 사람 풀이
+```swift
+// swift-case 이용
+import Foundation
+
+func solution(_ dot:[Int]) -> Int {
+    switch (dot[0], dot[1]) {
+    case (0..., 0...): return 1
+    case (...0, 0...): return 2
+    case (...0, ...0): return 3
+    case (0..., ...0): return 4
+    default: return 0
+    }
+}
+```
+
+<br>
+
+## [2차원으로 만들기](https://school.programmers.co.kr/learn/courses/30/lessons/120842)
+### 나의 문제 풀이
+- [[PGS] 2차원으로 만들기 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/4e656dc8a9c3bd46afae7db81a221654c7ffce65) 
+### 문제 풀이에 필요한 개념
+- `stride(from:, through:, by:)`
+- 배열의 `SubSequence`
