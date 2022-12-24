@@ -742,3 +742,486 @@ func solution(_ dot:[Int]) -> Int {
 ### 문제 풀이에 필요한 개념
 - `stride(from:, through:, by:)`
 - 배열의 `SubSequence`
+
+<br>
+
+## [공 던지기](https://school.programmers.co.kr/learn/courses/30/lessons/120843)
+### 나의 문제 풀이
+- [[PGS] 공 던지기 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/1999e4e4aaa29d9f6a3d35f50279ba893cb6028c) 
+```swift
+import Foundation
+
+func solution(_ numbers:[Int], _ k:Int) -> Int {
+    var result = -1 // 아래 반복문에서 첫번째로 던지는 번호가 1이 되기 위해 시작을 -1로 함 
+    
+    for i in 0..<k {
+        result += 2 // 공은 옆옆 사람에게 던지기 때문에, 현재 던지는 번호에서 +2를 해주면 다음에 공을 던지는 번호를 구할 수 있음 
+        
+        if result > numbers.count { // 공을 던져야하는 번호가 최대 번호(numbers.count)보다 클 경우 처리하는 부분
+            result %= numbers.count
+        } 
+    }
+    return result
+}
+```
+### 문제 풀이에 필요한 개념
+- 반복문
+- 사칙연산
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ numbers:[Int], _ k:Int) -> Int {
+    return numbers[((k-1)*2) % numbers.count]
+}
+```
+
+<br>
+
+## [배열 회전시키기](https://school.programmers.co.kr/learn/courses/30/lessons/120844)
+### 나의 문제 풀이
+- [[PGS] 배열 회전시키기 / Level 0 / 10분](https://github.com/minsson/algorithm-study-in-swift/commit/754254aa2c69aed282b02912eb225c34d00d7a8b) 
+```swift
+import Foundation
+
+func solution(_ numbers:[Int], _ direction:String) -> [Int] {
+     var nums = numbers
+    
+    // 오른쪽 방향으로 한 칸씩 움직이는 경우
+    // - 맨 오른쪽에(배열의 마지막)에 있던 것이 맨 왼쪽으로(배열의 첫번째) 이동함
+    // - `removeLast()`를 호출하면 배열의 마지막 요소를 지우고 지운 값을 반환해 줌
+    // - 배열 연산을 통해 마지막 요소와 마지막 요소를 제한 배열을 더해줌
+    if direction == "right" {
+        return [nums.removeLast()] + nums
+    }
+    
+    // 왼쪽 방향으로 한 칸씩 움직이는 경우
+    // - 맨 왼쪽(배열의 첫번째)에 있던 것이 맨 오른쪽으로(배열의 마지막) 이동함
+    // - `removeFirst()`를 호출하면 배열의 첫번째 요소를 지우고 지운 값을 반환해 줌
+    // - 배열 연산을 통해 첫번째 요소를 제한 배열과 첫번째 요소를 더해줌
+    let first = [nums.removeFirst()]
+    return nums + first
+}
+```
+### 문제 풀이에 필요한 개념
+- `removeLast()`
+- `removeFirst()`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ numbers:[Int], _ direction:String) -> [Int] {
+    var nums = numbers
+    direction == "right" ? nums.insert(nums.removeLast(), at: 0) : nums.append(nums.removeFirst())
+    return nums
+}
+```
+
+<br>
+
+## [주사위의 개수](https://school.programmers.co.kr/learn/courses/30/lessons/120845)
+### 나의 문제 풀이
+- [[PGS] 주사위의 개수 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/e9a44d6cb49c881f082d286dc1f7270cb92aeba6) 
+```swift
+// (가로/n) * (세로/n) * (높이/n) 하면 box에 들어갈 수 있는 최대 주사위 개수를 구할 수 있음
+import Foundation
+
+func solution(_ box:[Int], _ n:Int) -> Int {
+    let result = box.reduce(1) { x, y in // x: 이전에 계산한 값, y: 현재 box의 요소  
+        y/n * x
+    }
+    return result
+}
+```
+### 문제 풀이에 필요한 개념
+- `reduce`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ box:[Int], _ n:Int) -> Int {
+    return box.map { $0 / n }.reduce(1, *)
+}
+```
+<br>
+
+## [최댓값 만들기 1](https://school.programmers.co.kr/learn/courses/30/lessons/120847)
+### 나의 문제 풀이
+- [[PGS] 최댓값 만들기 1 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/f04880f620ed362f41ac165813d4e4c2ecba7b9c) 
+### 문제 풀이에 필요한 개념
+- `sort(by:)`
+
+<br>
+
+## [팩토리얼](https://school.programmers.co.kr/learn/courses/30/lessons/120848)
+### 나의 문제 풀이
+- [[PGS] 팩토리얼 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/e2c31fb25c80395bd6ca6e25f5afdec9acc1afa8) 
+### 문제 풀이에 필요한 개념
+- 팩토리얼
+
+<br>
+
+## [모음 제거](https://school.programmers.co.kr/learn/courses/30/lessons/120849)
+### 나의 문제 풀이
+- [[PGS] 모음 제거 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/daa278cdb972e36c149f0d897839d22347859e86) 
+### 문제 풀이에 필요한 개념
+- `filter`
+- `contains()`
+
+<br>
+
+## [문자열 정렬하기 1](https://school.programmers.co.kr/learn/courses/30/lessons/120850)
+### 나의 문제 풀이
+- [[PGS] 문자열 정렬하기 1 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/83a2c6cf2aa87185febe8158f31e5aed15dd3900)
+```swift
+import Foundation
+
+func solution(_ my_string:String) -> [Int] {
+    // Int형으로 변환할 수 없는 String은 nil값이 되는데 compactMap은 nil값을 제외한 걸 반환해줌 (숫자만 추출 가능)
+    let result = my_string.compactMap { Int(String($0)) }.sorted() 
+    return result
+}
+``` 
+### 문제 풀이에 필요한 개념
+- `compactMap`
+- `sorted()`
+### 다른 사람 풀이
+```swift 
+import Foundation
+
+func solution(_ myString: String) -> [Int] {
+    return try! NSRegularExpression(pattern: "[A-Z|a-z]").stringByReplacingMatches(in: myString, range: NSMakeRange(0, myString.count), withTemplate: "").map { Int(String($0)) ?? 0 }.sorted()
+}
+```
+
+<br>
+
+## [숨어있는 숫자의 덧셈 1](https://school.programmers.co.kr/learn/courses/30/lessons/120851)
+### 나의 문제 풀이
+- [[PGS] 숨어있는 숫자의 덧셈 1 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/f9c8e528c43030f9fc695558c170f69e176182c1)
+```swift
+import Foundation
+
+func solution(_ my_string:String) -> Int {
+    var result = 0
+    
+    // my_string에서 숫자인것만 추출하는 과정
+    let numbers = my_string.filter { 
+        $0.isNumber //isNumber: 숫자면 true, 아니면 false 반환함
+    }
+    
+    // 숫자를 더하는 과정
+    numbers.forEach {
+        result += Int(String($0))!
+    }
+    return result
+}
+``` 
+### 문제 풀이에 필요한 개념
+- `filter`
+- `isNumber`
+- `forEach`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ my_string:String) -> Int {
+     return my_string.compactMap{Int(String($0))}.reduce(0,+)
+}
+```
+
+<br>
+
+## [소인수분해](https://school.programmers.co.kr/learn/courses/30/lessons/120852)
+### 나의 문제 풀이
+- [[PGS] 소인수분해 / Level 0 / 10분](https://github.com/minsson/algorithm-study-in-swift/commit/c1eab67063f62a37abd6da57f7c6053b5d4adae4) 
+### 문제 풀이에 필요한 개념
+- 소인수 구하는 법
+
+<br>
+
+## [컨트롤 제트](https://school.programmers.co.kr/learn/courses/30/lessons/120853)
+### 나의 문제 풀이
+- [[PGS] 컨트롤 제트 / Level 0 / 10분](https://github.com/minsson/algorithm-study-in-swift/commit/2e8240601f7c89b199e1f01dae60e37c70fc974e) 
+### 문제 풀이에 필요한 개념
+- `components(separatedBy:)`
+
+<br>
+
+## [배열 원소의 길이 ](https://school.programmers.co.kr/learn/courses/30/lessons/120854)
+### 나의 문제 풀이
+- [[PGS] 배열 원소의 길이 / Level 0 / 1분](https://github.com/minsson/algorithm-study-in-swift/commit/69aeb2fa3a16e4e6a398486bf7c2dc5574691780) 
+### 문제 풀이에 필요한 개념
+- `map`
+- `count`
+
+<br>
+
+## [직사각형 넓이 구하기](https://school.programmers.co.kr/learn/courses/30/lessons/120860)
+### 나의 문제 풀이
+- [[PGS] 직사각형 넓이 구하기 / 레벨0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/73446e416f20a8714dcc2290cc704e9758a2974a)
+```swift
+import Foundation
+
+func solution(_ dots:[[Int]]) -> Int {
+    let dot = dots[0] // 기준점
+    var width = 0 // 가로
+    var height = 0 // 세로
+    for i in (0..<dots.count) {
+        if i != 0 {
+            // 기준점과 x좌표가 같은 점을 찾아서 높이를 구함
+            if dot[0] == dots[i][0] {
+                height = abs(dot[1] - dots[i][1])
+            }
+            
+            // 기준점과 y좌표가 같은 점을 찾아서 가로를 주함
+            if dot[1] == dots[i][1] {
+                width = abs(dot[0] - dots[i][0])
+            }
+        }
+    }
+    return width * height
+}
+```
+### 문제 풀이에 필요한 개념
+- 좌표평면 읽는 법
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ dots:[[Int]]) -> Int {
+    let dots = dots.sorted(by: { ($0[0], $0[1]) < ($1[0], $1[1]) })
+    return (dots.last![0] - dots.first![0]) * (dots.last![1] - dots.first![1])
+}
+```
+
+<br>
+
+## [캐릭터의 좌표](https://school.programmers.co.kr/learn/courses/30/lessons/120861)
+### 나의 문제 풀이
+- [[PGS] 캐릭터의 좌표 / Level 0 / 10분](https://github.com/minsson/algorithm-study-in-swift/commit/ac175973b5a73510d951f3d95dcb1716a84c1eb4) 
+### 문제 풀이에 필요한 개념
+- `if-esle`
+- 논리연산자
+
+<br>
+
+## [최댓값 만들기 2](https://school.programmers.co.kr/learn/courses/30/lessons/120862)
+### 나의 문제 풀이
+- [[PGS] 최댓값 만들기 2 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/52a9d34006ec8435f19e48eb52b38b5404603952)
+```swift
+import Foundation
+
+func solution(_ numbers:[Int]) -> Int {
+    // 음수가 있을 경우를 대비해, 음수 중 가장 작은 값(절댓값이 가장 큰) 2개를 곱함
+    var nums = numbers.sorted()
+    let n1 = nums[0] * nums[1]
+    
+    // 양수 중 가장 큰 값 2개를 곱함
+    nums.reverse()
+    let n2 = nums[0] * nums[1]
+    
+    // 음수의 곱셈과 양수의 곱셈 중 큰 값을 반환
+    return max(n1, n2)
+}
+```
+### 문제 풀이에 필요한 개념
+- `sorted()`
+- `reverse()`
+### 다른 사람 풀이
+```swift
+// sorted 한번만 사용
+import Foundation
+
+func solution(_ numbers:[Int]) -> Int {
+    var numbers = numbers.sorted()
+    return max(numbers[0] * numbers[1], numbers[numbers.count-1] * numbers[numbers.count - 2])
+}
+```
+
+<br>
+
+## [다항식 더하기](https://school.programmers.co.kr/learn/courses/30/lessons/120863)
+### 나의 문제 풀이
+- [[PGS] 다항식 더하기 / Level 0 / 20분](https://github.com/minsson/algorithm-study-in-swift/commit/0f460fea0bda1e52a878a804b0dd0d2b06005900)
+```swift
+import Foundation
+
+func solution(_ polynomial:String) -> String {
+    var num = 0
+    var xNum = 0
+    let str = polynomial.components(separatedBy: " + ")
+
+    // x의 계수를 더해주는 과정
+    str.filter {
+        $0.contains("x")
+    }.forEach {
+        if $0.count > 1 {
+            // `(숫자)x` 는 count가 1보다 크므로 x를 제외한 숫자만 추출하여 더함
+            xNum += Int(Array($0.map {String($0)}[0..<$0.count-1]).joined())!
+        } else {
+            // `x` 는 count 가 1이고, 1이 생략된 형태이므로 그냥 1을 더함 
+            xNum += 1
+        }
+    }
+
+    // 상수항을 더해주는 과점
+    str.filter {
+        !$0.contains("x")
+    }.forEach {
+        num += Int($0)!
+    }
+    
+    // 경우의 수에 따른 수식을 반환함
+    if xNum == 0 {
+        // 일차항이 없고 상수항만 있는 경우
+        return "\(num)"
+    } else if num == 0 {
+        // 상수항이 없고 일차항의 계수가 1인 경우
+        if xNum == 1 {
+            return "x"
+        }
+        // 상수항이 없고 일차항의 계수가 1보다 큰 경우
+        return "\(xNum)x"
+    } else {
+        // 상수항이 있고 일차항의 계수가 1인 경우
+        if xNum == 1 {
+            return "x + \(num)"
+        }
+        // 상수항이 있고 일차항의 계수가 1보다 큰 경우
+        return "\(xNum)x + \(num)"
+    }
+}
+```
+### 문제 풀이에 필요한 개념
+-`filter`
+-`contains()`
+### 다른 사람 풀이
+```swift
+func solution(_ polynomial: String) -> String {
+    var xCount = 0
+    var num = 0
+
+    for s in polynomial.split(separator: " ") {
+        if s.contains("x") {
+            xCount += (s == "x" ? 1 : (Int(s.replacingOccurrences(of: "x", with: "")) ?? 0))
+        } else if s != "+" {
+            num += Int(s) ?? 0
+        }
+    }
+    return (xCount != 0 ? xCount > 1 ? "\(xCount)x" : "x" : "") + (num != 0 ? "\((xCount != 0 ? " + " : ""))\(num)" : xCount == 0 ? "0" : "")
+}
+```
+
+<br>
+
+## [숨어있는 숫자의 덧셈 2](https://school.programmers.co.kr/learn/courses/30/lessons/120864)
+### 나의 문제 풀이
+- [[PGS] 숨어있는 숫자의 덧셈 2 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/d1ff9776c1c23d6a440407fa892df03e96ee488e) 
+```swift
+import Foundation
+
+func solution(_ my_string:String) -> Int {
+    var result = 0
+    
+    // 연속된 숫자를 판별하기 위해 문자는 공백(" ")으로 처리한 후 없앰
+    // ex) "aAb1B2cC34oOp"
+    //   -> 문자 공백 처리 : [" ", " ", " ", "1", " ", "2", " ", " ", "3", "4", " ", " ", " "]
+    //   -> 배열에서 문자열로 만들기 :"   1 2  34   " (joined 과정안하면 splited 할때 문자열이 아닌 ArraySlice 타입이 됨)
+    //   -> 공백으로 잘라 줌 : ["1", "2", "34"]
+    let numbers = my_string.map { s -> String in
+        if s.isNumber {
+            return String(s)
+        }
+        return " "
+    }.joined(separator: "").split(separator: " ")
+
+    numbers.forEach({
+        result += Int($0)!
+    })
+    
+    return result
+}
+```
+### 문제 풀이에 필요한 개념
+- `isNumber`
+- `joined(separator:)`
+- `split(separator:)`
+
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ my_string:String) -> Int {
+    let pattern = #"\d+"#
+    let regex = try! NSRegularExpression(pattern: pattern)
+    let range = NSRange(my_string.startIndex..<my_string.endIndex, in: my_string)
+    let matches = regex.matches(in: my_string, range: range)
+
+    return matches.reduce(0) { $0 +
+        Int(NSString(string: my_string).substring(with: $1.range))!
+    }
+}
+```
+
+```swift
+import Foundation
+
+func solution(_ my_string:String) -> Int {
+    return my_string.replacingOccurrences(of: "[a-zA-Z]", with: " ", options: .regularExpression).split(separator: " ", omittingEmptySubsequences: true).map { Int($0) ?? 0 }.reduce(0, +)
+}
+```
+<br>
+
+## [안전지대](https://school.programmers.co.kr/learn/courses/30/lessons/120866)
+### 나의 문제 풀이
+- [[PGS] 안전지대 / Level 0 / 20분](https://github.com/minsson/algorithm-study-in-swift/commit/d90a17daaf685418c7971f43d757c816826ead21)
+### 문제 풀이에 필요한 개념
+- 논리연산자
+
+<br>
+
+## [삼각형의 완성조건 2](https://school.programmers.co.kr/learn/courses/30/lessons/120868)
+### 나의 문제 풀이
+- [[PGS] 삼각형의 완성조건 2 / Level 0 / 15분](https://github.com/minsson/algorithm-study-in-swift/commit/bc907241cff4db305fe671af71dca113079fa35b) 
+```swift
+import Foundation
+
+func solution(_ sides:[Int]) -> Int {
+    var result = 0 
+    
+    // 가장 긴 변이 sides안에 있는 경우 
+    for _ in (sides.max()! - sides.min()! + 1)..<(sides.max()!) {
+        result += 1
+    }
+
+    // 가장 긴 변이 sides안에 없는 경우
+    for _ in (sides.max()!)..<(sides.max()! + sides.min()!) {
+        result += 1
+    }
+    
+    return result
+}
+```
+### 문제 풀이에 필요한 개념
+- `max()`
+- `min()`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ sides:[Int]) -> Int {
+    return sides[0]+sides[1]-abs(sides[0]-sides[1])-1
+}
+```
+
+<br>
+
+## [외계어 사전](https://school.programmers.co.kr/learn/courses/30/lessons/120869)
+### 나의 문제 풀이
+- [[PGS] 외계어 사전 / Level 0 / 15분](https://github.com/minsson/algorithm-study-in-swift/commit/2720533290be099d4664feafbdd1867d08d97dfe) 
+### 문제 풀이에 필요한 개념
+- `filter`
+- `contains()`
+- `sorted()`
+- `joined(separator:)`
