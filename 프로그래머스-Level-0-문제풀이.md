@@ -44,9 +44,9 @@ func solution(_ array: [Int], _ height: Int) -> Int {
 
 <br>
 
-## [두 수의 차](https://school.programmers.co.kr/learn/courses/30/lessons/12080)
+## [두 수의 차](https://school.programmers.co.kr/learn/courses/30/lessons/120803)
 ### 나의 문제 풀이
-- [[PGS] 두 수의 차 / Level 0 / 1분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_12080.swift) 
+- [[PGS] 두 수의 차 / Level 0 / 1분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120803.swift) 
 ### 문제 풀이에 필요한 개념
 - 뺄셈 연산자 `-`
 
@@ -613,6 +613,19 @@ func solution(_ age:Int) -> String {
 
 <br>
 
+## [진료 순서 정하기](https://school.programmers.co.kr/learn/courses/30/lessons/120835)
+### 나의 문제 풀이
+- [[PGS] 진료 순서 정하기 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120835.swift) 
+### 문제 풀이에 필요한 개념
+- `sorted(by:)`
+- 반복문
+### 다른 사람 풀이
+```swift
+func solution(_ e: [Int]) -> [Int] { e.map { e.sorted(by: >).firstIndex(of: $0)! + 1 } }
+```
+
+<br>
+
 ## [순서쌍의 개수](https://school.programmers.co.kr/learn/courses/30/lessons/120836)
 ### 나의 문제 풀이
 - [[PGS] 순서쌍의 개수 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120836.swift) 
@@ -843,6 +856,15 @@ func solution(_ box:[Int], _ n:Int) -> Int {
     return box.map { $0 / n }.reduce(1, *)
 }
 ```
+
+<br>
+
+## [합성수 찾기](https://school.programmers.co.kr/learn/courses/30/lessons/120846)
+### 나의 문제 풀이
+- [[PGS] 합성수 찾기 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120846.swift) 
+### 문제 풀이에 필요한 개념
+- 반복문
+
 <br>
 
 ## [최댓값 만들기 1](https://school.programmers.co.kr/learn/courses/30/lessons/120847)
@@ -1238,6 +1260,16 @@ func solution(_ sides:[Int]) -> Int {
 
 <br>
 
+## [평행](https://school.programmers.co.kr/learn/courses/30/lessons/120875)
+### 나의 문제 풀이
+- [[PGS] 평행 / 레벨0 / 10분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120875.swift) 
+### 문제 풀이에 필요한 개념
+- `abs()`
+- 사칙 연산자
+- 기울기 공식
+
+<br>
+
 ## [겹치는 선분의 길이](https://school.programmers.co.kr/learn/courses/30/lessons/120876)
 ### 나의 문제 풀이
 - [[PGS] 겹치는 선분의 길이 / Level 0 / 20분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120876.swift) 
@@ -1406,7 +1438,7 @@ func solution(_ array:[Int], _ n:Int) -> Int {
 
 ## [369게임](https://school.programmers.co.kr/learn/courses/30/lessons/120891)
 ### 나의 문제 풀이
-- [[PGS] 369게임 / Level 0 / 5분]((https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120891.swift) 
+- [[PGS] 369게임 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120891.swift) 
 ### 문제 풀이에 필요한 개념 
 - `filter`
 - `contains()`
@@ -1512,3 +1544,264 @@ func solution(_ s: String) -> String {
         .joined()
 }
 ```
+
+<br>
+
+## [약수 구하기](https://school.programmers.co.kr/learn/courses/30/lessons/120897)
+### 나의 문제 풀이
+- [[PGS] 약수 구하기 / Level 0 / 1분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120897.swift) 
+### 문제 풀이에 필요한 개념 
+- `filter`
+- `sorted()`
+
+<br>
+
+## [편지](https://school.programmers.co.kr/learn/courses/30/lessons/120898)
+### 나의 문제 풀이
+- [[PGS] 편지 / Level 0 / 1분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120898.swift) 
+### 문제 풀이에 필요한 개념
+- Array
+
+<br>
+
+## [가장 큰 수 찾기](https://school.programmers.co.kr/learn/courses/30/lessons/120899)
+### 나의 문제 풀이
+- [[PGS] 가장 큰 수 찾기 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120899.swift) 
+### 문제 풀이에 필요한 개념 
+- `max()`
+- `firstIndex(of:)`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ array:[Int]) -> [Int] {
+    let max = array.enumerated().max(by: { $0.element < $1.element })!
+    return [max.element, max.offset]
+}
+```
+
+<br>
+
+## [문자열 계산하기](https://school.programmers.co.kr/learn/courses/30/lessons/120902)
+### 나의 문제 풀이
+- [[PGS] 문자열 계산하기 / Level 0 / 15분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120902.swift) 
+### 문제 풀이에 필요한 개념 
+- `stride(from:, to:, by:)`
+### 다른 사람 풀이
+```swift
+func solution(_ myString: String) -> Int {
+    return myString.replacingOccurrences(of: "- ", with: "-")
+        .replacingOccurrences(of: "+", with: "")
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+        .split(separator: " ")
+        .map { Int($0)! }
+        .reduce(0, +)
+}
+```
+
+<br>
+
+## [배열의 유사도](https://school.programmers.co.kr/learn/courses/30/lessons/120903)
+### 나의 문제 풀이
+- [[PGS] 배열의 유사도 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120903.swift) 
+### 문제 풀이에 필요한 개념 
+- `intersection()`
+
+<br>
+
+## [숫자 찾기](https://school.programmers.co.kr/learn/courses/30/lessons/120904)
+### 나의 문제 풀이
+- [[PGS] 숫자 찾기 / Level 0 / 10분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120904.swift) 
+### 문제 풀이에 필요한 개념
+- `map`
+- `contains`
+### 다른 사람 풀이
+```swift
+func solution(_ num: Int, _ k: Int) -> Int { Array("-\(num)").firstIndex(of: Character(String(k))) ?? -1 }
+```
+
+<br>
+
+## [n의 배수 고르기](https://school.programmers.co.kr/learn/courses/30/lessons/120905)
+### 나의 문제 풀이
+- [[PGS] n의 배수 고르기 / Level 0 / 1분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120905.swift) 
+### 문제 풀이에 필요한 개념 
+- `filter`
+
+<br>
+
+## [자릿수 더하기](https://school.programmers.co.kr/learn/courses/30/lessons/120906)
+### 나의 문제 풀이
+- [[PGS] 자릿수 더하기 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120906.swift) 
+### 문제 풀이에 필요한 개념 
+- 반복문
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ n:Int) -> Int {
+    return String(n).map{Int(String($0))! }.reduce(0,+)
+}
+```
+
+<br>
+
+## [OX퀴즈](https://school.programmers.co.kr/learn/courses/30/lessons/120907)
+### 나의 문제 풀이
+- [[PGS] OX퀴즈 / Level 0 / 20분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120907.swift) 
+### 문제 풀이에 필요한 개념 
+- `split(separator:)`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ quiz:[String]) -> [String] {
+    var answer: [String] = []
+
+    for quiz in quiz {
+        let qArray = quiz.trimmingCharacters(in: .whitespaces).components(separatedBy: " ").map{String($0)}
+        let X = Int(qArray[0])!
+        let op = qArray[1]
+        let Y = Int(qArray[2])!
+        let Z = Int(qArray[4])!
+
+        let result = op == "+" ? X + Y : X - Y
+
+        answer.append(result == Z ? "O" : "X")
+    }
+    return answer
+}
+```
+
+<br>
+
+## [문자열안에 문자열](https://school.programmers.co.kr/learn/courses/30/lessons/120908)
+### 나의 문제 풀이
+- [[PGS] 문자열안에 문자열 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120908.swift) 
+### 문제 풀이에 필요한 개념 
+- `components(separatedBy:)`
+- `joined()`
+### 다른 사람 풀이
+```swift
+func solution(_ str1: String, _ str2: String) -> Int { str1.contains(str2) ? 1 : 2 }
+```
+
+<br>
+
+## [제곱수 판별하기](https://school.programmers.co.kr/learn/courses/30/lessons/120909)
+### 나의 문제 풀이
+- [[PGS] 제곱수 판별하기 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120909.swift) 
+### 문제 풀이에 필요한 개념 
+- 반복문
+- 사칙연산
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ n: Int) -> Int { sqrt(Double(n)) == floor(sqrt(Double(n))) ? 1 : 2 }
+```
+
+<br>
+
+## [세균 증식](https://school.programmers.co.kr/learn/courses/30/lessons/120910)
+### 나의 문제 풀이
+- [[PGS] 세균 증식 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120910.swift) 
+### 문제 풀이에 필요한 개념 
+- `forEach`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ n:Int, _ t:Int) -> Int {
+    n*Int(pow(Float(2) , Float(t)))
+}
+```
+
+<br>
+
+## [문자열 정렬하기 (2)](https://school.programmers.co.kr/learn/courses/30/lessons/120911)
+### 나의 문제 풀이
+- [[PGS] 문자열 정렬하기 2 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120911.swift) 
+### 문제 풀이에 필요한 개념 
+- `lowercased()`
+- `sorted(by:)`
+
+<br>
+
+## [7의 개수](https://school.programmers.co.kr/learn/courses/30/lessons/120912)
+### 나의 문제 풀이
+- [[PGS] 7의 개수 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120912.swift) 
+### 문제 풀이에 필요한 개념 
+- `map`
+- `filter`
+
+<br>
+
+## [잘라서 배열로 저장하기](https://school.programmers.co.kr/learn/courses/30/lessons/120913)
+### 나의 문제 풀이
+- [[PGS] 잘라서 배열로 저장하기 / Level 0 / 10분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120913.swift) 
+### 문제 풀이에 필요한 개념
+- 사칙연산
+- ArraySlice
+
+<br>
+
+## [문자열 밀기](https://school.programmers.co.kr/learn/courses/30/lessons/120921)
+### 나의 문제 풀이
+- [[PGS] 문자열 밀기 / Level 0 / 10분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120921.swift) 
+### 문제 풀이에 필요한 개념
+- `joined(separator:)`
+- `removeLast()`
+- `insert(, at:)`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ A:String, _ B:String) -> Int {
+    let arr = (A+A).components(separatedBy: B)
+    return arr.count == 1 ? -1 : arr[1].count
+}
+```
+
+<br>
+
+## [종이 자르기](https://school.programmers.co.kr/learn/courses/30/lessons/120922)
+### 나의 문제 풀이
+- [[PGS] 종이 자르기 / 레벨0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/TierMatch/PGS_120922.swift)
+
+<br>
+
+## [연속된 수의 합](https://school.programmers.co.kr/learn/courses/30/lessons/120923)
+### 나의 문제 풀이
+- [[PGS] 연속된 수의 합 / 레벨0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120923.swift) 
+### 문제 풀이에 필요한 개념
+- `map`
+
+<br>
+
+## [다음에 올 숫자](https://school.programmers.co.kr/learn/courses/30/lessons/120924)
+### 나의 문제 풀이
+- [[PGS] 다음에 올 숫자 / 레벨0 / 10분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120924.swift) 
+### 문제 풀이에 필요한 개념
+- 사칙연산
+- 등비,등차 수열
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ common:[Int]) -> Int {
+    return common.last! == common.first! + (common[1] - common[0]) * (common.count - 1)
+    ? common.last! + common[1] - common[0]
+    : Int(Double(common.last!) * (Double(common[1]) / Double(common[0])))
+}
+```
+
+<br>
+
+## [옹알이(1)](https://school.programmers.co.kr/learn/courses/30/lessons/120956)
+### 나의 문제 풀이
+- [[PGS] 옹알이1 / 레벨0 / 30분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120956.swift) 
+### 문제 풀이에 필요한 개념
+- `reduce`
+- `components(separatedBy:)`
+- `trimmingCharacters`
