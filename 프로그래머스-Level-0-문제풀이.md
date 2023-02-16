@@ -1225,3 +1225,290 @@ func solution(_ sides:[Int]) -> Int {
 - `contains()`
 - `sorted()`
 - `joined(separator:)`
+
+<br>
+
+## [저주의 숫자 3](https://school.programmers.co.kr/learn/courses/30/lessons/120871)
+### 나의 문제 풀이
+- [[PGS] 저주의 숫자 3 / Level 0 / 10분](https://github.com/minsson/algorithm-study-in-swift/commit/555210788b3f36dc07459e3412fd1a30d9aff741) 
+### 문제 풀이에 필요한 개념
+- 반복문
+- 논리 연산자
+- `contains()`
+
+<br>
+
+## [겹치는 선분의 길이](https://school.programmers.co.kr/learn/courses/30/lessons/120876)
+### 나의 문제 풀이
+- [[PGS] 겹치는 선분의 길이 / Level 0 / 20분](https://github.com/minsson/algorithm-study-in-swift/commit/9d78da3791cb3c151a82da140ce15ebc8f55606d)
+### 문제 풀이에 필요한 개념
+- 반복문
+- 논리 연산자
+- 삼항 연산자
+
+<br>
+
+## [유한소수 판별하기](https://school.programmers.co.kr/learn/courses/30/lessons/120878)
+### 나의 문제 풀이
+- [[PGS] 유한소수 판별하기 / Level 0 / 30분](https://github.com/minsson/algorithm-study-in-swift/commit/9b251e9cd4f63f4ebed615587f04e94b89a946fb) 
+### 문제 풀이에 필요한 개념
+- 형변환
+- 삼항 연산자
+- 유한소수 특징
+
+<br>
+
+## [특이한 정렬](https://school.programmers.co.kr/learn/courses/30/lessons/120880)
+### 나의 문제 풀이
+- [[PGS] 특이한 정렬 / Level 0 / 15분](https://github.com/minsson/algorithm-study-in-swift/commit/79b3fa08ca36bcaa3a688506407de6d43d5e4607) 
+### 문제 풀이에 필요한 개념
+- 반복문
+- 논리 연산자
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ numlist:[Int], _ n:Int) -> [Int] {
+    return numlist.sorted(by: { (abs($0 - n), -$0) < (abs($1 - n), -$1) })
+}
+```
+ 
+<br>
+
+## [등수 매기기](https://school.programmers.co.kr/learn/courses/30/lessons//120882)
+### 나의 문제 풀이
+- [[PGS] 등수 매기기 / Level 0 / 20분](https://github.com/minsson/algorithm-study-in-swift/commit/eae592f48ed6dc54ae5d49724c84430e564d4b36) 
+### 문제 풀이에 필요한 개념 
+- `compactMap`
+- `contains()`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ score:[[Int]]) -> [Int] {
+    var answer: [Int] = []
+    let total = score.map { $0.reduce(0, +) }
+    for tmp in total {
+        answer.append(total.filter { $0 > tmp }.count + 1)
+    }
+
+    return answer
+}
+```
+
+<br>
+
+## [로그인 성공](https://school.programmers.co.kr/learn/courses/30/lessons/120883)
+### 나의 문제 풀이
+- [[PGS] 로그인 성공 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/7a1df93752cb454edfae4e5ae558e3884b5f4211) 
+### 문제 풀이에 필요한 개념 
+- 반복문
+- 논리 연산자
+### 다른 사람 풀이
+```swift
+
+import Foundation
+
+func solution(_ id_pw:[String], _ db:[[String]]) -> String {
+    return db.contains(id_pw) ? "login"
+    : db.map{$0[0]}.contains(id_pw[0]) ? "wrong pw"
+    : "fail"
+}
+```
+
+<br>
+
+## [치킨 쿠폰](https://school.programmers.co.kr/learn/courses/30/lessons//120884)
+### 나의 문제 풀이
+- [[PGS] 치킨 쿠폰 / Level 0 / 20분](https://github.com/minsson/algorithm-study-in-swift/commit/11f5b62e9fcb87d16f81673f636dcc0a1d0a376b) 
+### 문제 풀이에 필요한 개념 
+- 반복문
+- 조건문
+```swift
+import Foundation
+
+func solution(_ chicken:Int) -> Int {
+    var chicken = chicken
+    var service = 0
+    var coupon = 0
+
+    while chicken != 0 {
+        coupon += chicken
+        service += coupon / 10
+        chicken = coupon / 10
+        coupon %= 10
+    }
+
+    return service
+}
+```
+
+<br>
+
+## [이진수 더하기](https://school.programmers.co.kr/learn/courses/30/lessons/120885)
+### 나의 문제 풀이
+- [[PGS] 이진수 더하기 / Level 0 / 10분](https://github.com/minsson/algorithm-study-in-swift/commit/19b593f1facf536ca5491ac09cf444796c49b4d0) 
+### 문제 풀이에 필요한 개념 
+- `init(_:radix:)`
+
+<br>
+
+## [A로 B 만들기](https://school.programmers.co.kr/learn/courses/30/lessons/120886)
+### 나의 문제 풀이
+- [[PGS] A로 B 만들기 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/fad1de9c10f3f8fb62460957f75f534962a05dfa)
+### 문제 풀이에 필요한 개념 
+- `map`
+- `sorted()`
+
+<br>
+
+## [k의 개수](https://school.programmers.co.kr/learn/courses/30/lessons/120887)
+### 나의 문제 풀이
+- [[PGS] k의 개수 / Level 0 / 10분](https://github.com/minsson/algorithm-study-in-swift/commit/cb5c0a29b855553583d8797c7264fb9aa0fa98b5) 
+### 문제 풀이에 필요한 개념 
+- `filter`
+
+<br>
+
+## [중복된 문자 제거](https://school.programmers.co.kr/learn/courses/30/lessons/120888)
+### 나의 문제 풀이
+- [[PGS] 중복된 문자 제거 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/4d725fd0ff202df0d305ab500aedc01d6616b1b2)
+### 문제 풀이에 필요한 개념 
+- `forEach`
+- `cotains()`
+
+<br>
+
+## [삼각형의 완성조건 1](https://school.programmers.co.kr/learn/courses/30/lessons/120889)
+### 나의 문제 풀이
+- [[PGS] 삼각형의 완성조건 1 / Level 0 / 5분](https://github.com/minsson/algorithm-study-in-swift/commit/cbc9c7a7b5ec0bcdb8f3a469437889518107d8b7) 
+### 문제 풀이에 필요한 개념 
+-`sorted`
+
+<br>
+
+## [가까운 수](https://school.programmers.co.kr/learn/courses/30/lessons/120890)
+### 나의 문제 풀이
+- [[PGS] 가까운 수 / Level 0 / 10분](https://github.com/minsson/algorithm-study-in-swift/commit/ef6e5da02c55d99b648036a9cce723f820b86679) 
+### 문제 풀이에 필요한 개념 
+- `sorted()`
+- `abs()`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ array:[Int], _ n:Int) -> Int {
+    return array.min(by: { (abs($0 - n), $0) < (abs($1 - n), $1) })!
+}
+```
+
+<br>
+
+## [369게임](https://school.programmers.co.kr/learn/courses/30/lessons/120891)
+### 나의 문제 풀이
+- [[PGS] 369게임 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/commit/ae38e9858ee375290fb9219563e69509877afc27)
+### 문제 풀이에 필요한 개념 
+- `filter`
+- `contains()`
+
+<br>
+
+## [암호 해독](https://school.programmers.co.kr/learn/courses/30/lessons/120892)
+### 나의 문제 풀이
+- [[PGS] 대문자와 소문자 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120892.swift)
+### 문제 풀이에 필요한 개념  
+- `map`
+
+<br>
+
+## [대문자와 소문자](https://school.programmers.co.kr/learn/courses/30/lessons/120893)
+### 나의 문제 풀이
+- [[PGS] 대문자와 소문자 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120893.swift)
+### 문제 풀이에 필요한 개념  
+- `map`
+- `lowercased()`
+- `uppercased()`
+
+<br>
+
+## [영어가 싫어요](https://school.programmers.co.kr/learn/courses/30/lessons/120894)
+### 나의 문제 풀이
+- [[PGS] 영어가 싫어요 / Level 0 / 15분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120894.swift) 
+### 문제 풀이에 필요한 개념  
+- `map`
+- `joined(separator:)`
+- `switch-case`
+### 다른 사람 풀이
+```swift
+import Foundation
+
+func solution(_ numbers:String) -> Int64 {
+    let result = numbers
+        .replacingOccurrences(of: "zero", with: "0")
+        .replacingOccurrences(of: "one", with: "1")
+        .replacingOccurrences(of: "two", with: "2")
+        .replacingOccurrences(of: "three", with: "3")
+        .replacingOccurrences(of: "four", with: "4")
+        .replacingOccurrences(of: "five", with: "5")
+        .replacingOccurrences(of: "six", with: "6")
+        .replacingOccurrences(of: "seven", with: "7")
+        .replacingOccurrences(of: "eight", with: "8")
+        .replacingOccurrences(of: "nine", with: "9")
+
+    return Int64(result)!
+}
+```
+```swift
+import Foundation
+
+func solution(_ numbers:String) -> Int64 {
+    let alphabet = ["zero":0, "one":1, "two":2, "three":3, "four":4, "five":5, "six":6, "seven":7, "eight":8, "nine":9]
+    var result = ""
+    var number = ""
+    for n in numbers {
+        number += String(n)
+        if alphabet.keys.contains(number) {
+            result += String(alphabet[number]!)
+            number = ""
+        }
+    }
+    return Int64(result)!
+}
+```
+
+<br>
+
+## [인덱스 바꾸기](https://school.programmers.co.kr/learn/courses/30/lessons/120895)
+### 나의 문제 풀이
+- [[PGS] 인덱스 바꾸기 / Level 0 / 5분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120895.swift) 
+### 문제 풀이에 필요한 개념 
+- `map`
+### 다른 사람 풀이
+```swift
+func solution(_ myString: String, _ num1: Int, _ num2: Int) -> String {
+    var array = ArraySlice(myString)
+
+    array.swapAt(num1, num2)
+    return array.map { String($0) }.joined()
+}
+```
+
+<br>
+
+## [한 번만 등장한 문자](https://school.programmers.co.kr/learn/courses/30/lessons/120896)
+### 나의 문제 풀이
+- [[PGS] 한 번만 등장한 문자 / Level 0 / 20분](https://github.com/seohyeon2/algorithm-study-in-swift/blob/seohyeon2/Seohyeon2/Seohyeon2/PGS/LEVEL_0/PGS_120896.swift) 
+### 문제 풀이에 필요한 개념 
+- `map`
+- `filter`
+- `joined(separator:)`
+- `sorted()`
+### 다른 사람 풀이
+```swift
+func solution(_ s: String) -> String {
+    return Dictionary(grouping: Array(s).map(String.init), by: { $0 }).filter { $0.value.count <= 1 }
+        .map { $0.key }
+        .sorted(by: <)
+        .joined()
+}
+```
